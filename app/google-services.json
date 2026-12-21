@@ -1,0 +1,28 @@
+{
+  "project_info": {
+    "project_number": "743442595290",
+    "project_id": "easy-life-3d608",
+    "storage_bucket": "easy-life-3d608.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:743442595290:android:71ee60d24d942b586394e3",
+        "android_client_info": {
+          "package_name": "com.dailypolltracker.app"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQYOvTFve4s3xHBxNVC7ji_5GX_HXvO20"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
