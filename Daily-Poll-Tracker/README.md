@@ -16,3 +16,15 @@ Votes and member accounts must be shared across phones. A local-only APK cannot 
 
 ## Design
 Use the approved green/blue Daily Poll Tracker design reference: summary cards, poll status list, green Done, red Pending, and Home / Reports / History / Settings navigation.
+
+## Invite link and new-member approval
+- Admin can generate a unique invitation link and share it through WhatsApp or another messaging app.
+- The invite opens a registration page/app flow where the applicant enters their display name and required details.
+- Registration creates a pending request only; it does not grant membership or voting access.
+- Admin reviews and approves or rejects the request.
+- After approval, the system issues a member code and adds the person to the shared member list.
+- Invite tokens must be unguessable, stored/validated by the backend, revocable, and have an expiry. Support one-time use; reject expired, revoked, or already-used tokens.
+- Forwarding an invite link must never bypass Admin approval.
+
+## Invite-link implementation note
+Use a normal HTTPS invite URL with Android App Links (and a web fallback/landing page). Do not depend on Firebase Dynamic Links. Invite validation, pending requests, approval, and member-code issuance must be enforced by trusted backend logic, not only by the Android client.
