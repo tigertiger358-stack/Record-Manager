@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    match /polls/{pollId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+      match /votes/{memberUid} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == memberUid);
+        allow create, update: if signedIn()
+          && request.auth.uid == memberUid
+          && request.resource.data.keys().hasOnly(['voted', 'updatedAt'])
+          && request.resource.data.voted == true;
+        allow delete: if isAdmin();
+      }
+    }
+
+    match /members/{memberUid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == memberUid);
+      allow write: if false; // Trusted Cloud Functions/Admin SDK only.
+    }
+
+    match /inviteRequests/{requestId} {
+      allow read, write: if false; // Trusted Cloud Functions/Admin SDK only.
+    }
+
+    match /invites/{inviteId} {
+      allow read, write: if false; // Never expose invite token records to clients.
+    }
+
+    match /memberCodes/{codeHash} {
+      allow read, write: if false; // Code verification is server-only.
+    }
+  }
+}
